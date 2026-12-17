@@ -16,6 +16,7 @@ GitHub Pages로 배포되는 개인 저장소 (https://namuten.github.io/nyearha
 | 교가 | `RiverLight/` | 강빛초중 이음학교 교가 플루트 2·클라리넷·트롬본 4중주 악보 뷰어 — canon과 같은 구조 |
 | 샴푸향 | `shampoo/` | 장범준 「흔들리는 꽃들 속에서 네 샴푸향이 느껴진거야」 클라리넷 솔로 악보 뷰어 — canon과 같은 구조 |
 | 시네마 천국 | `CinemaParadiso/` | 엔니오 모리꼬네 「Cinema Paradiso - Love Theme」 클라리넷 솔로 악보 뷰어 — canon과 같은 구조 |
+| 헤드윅 | `HedwigsTheme/` | 존 윌리엄스 「Hedwig's Theme」(해리 포터) 플루트·클라리넷 2중주 악보 뷰어 — canon과 같은 구조 |
 | 손가락 연습 | `practice/` | 악보·운지 다이어그램·타임라인 동기화 연습 화면 (현재 `Blue` 플루트·클라리넷, `CinemaParadiso` 클라리넷 적용) |
 | 학습자료 | `study/` | 강동고 중간고사 대비: `범위.md`(고정 범위), `규칙.md`(STEP1~3 절차), `step*_*.md`, 대시보드 `index.html` |
 | 리포트 | `data-report/` | 데이터 시각화 리포트 |
@@ -27,7 +28,7 @@ GitHub Pages로 배포되는 개인 저장소 (https://namuten.github.io/nyearha
   - Game은 별도 저장소 `namuten/goofyfish`(Astro, 같은 GitHub Pages 계정)로, 절대 URL `https://namuten.github.io/goofyfish/`로 연결한다.
 - 각 영역 페이지 맨 위에 메인으로 가는 `<a class="home-link" href="../">← 메인</a>`이 있다 (영역 밖을 가리키는 유일한 `../`).
   새 악보 페이지도 canon처럼 사이드바 `.brand` 맨 위에 넣는다.
-- `canon/`, `Godfather/`, `YouRaiseMeUp/`, `Golden/`, `Blue/`, `RiverLight/`, `shampoo/` 안의 경로는 모두 폴더 내부 상대경로 (`../` 참조, 루트와 공유하는 CSS/JS 없음).
+- `canon/`, `Godfather/`, `YouRaiseMeUp/`, `Golden/`, `Blue/`, `RiverLight/`, `shampoo/`, `CinemaParadiso/`, `HedwigsTheme/` 안의 경로는 모두 폴더 내부 상대경로 (`../` 참조, 루트와 공유하는 CSS/JS 없음).
   - **예외**: 악보 페이지 왼쪽 메뉴의 연습 링크(`../practice/#<piece>_<part>`)와, `practice/`가 각 악보 폴더의 `assets/`(MP3, 악보 PNG), `logo.png`, `pattern.svg`, `manifest.json`을 **읽기 전용**으로 참조하는 것만 허용한다.
 
 ## Git 작업 방식
@@ -311,6 +312,34 @@ GitHub Pages로 배포되는 개인 저장소 (https://namuten.github.io/nyearha
 - `gen.py`(선율 `MELODY`) · `build.sh` · `publish.py` · `mpos2json.py` — shampoo와 같은 구조.
 - 다시 만들기: `bash CinemaParadiso/source/build.sh && python3 CinemaParadiso/source/publish.py`
 - 현재 assets는 맥 MuseScore 4로 빌드 (2026-11-20).
+
+---
+
+## HedwigsTheme/
+
+**Hedwig's Theme · 플루트·클라리넷 2중주 (주선율 주고받기 편곡)** — John Williams, 「해리 포터와 마법사의 돌」 (2001).
+콘서트 A단조 (클라리넷 기보 B단조 ♯2), 3/8 ♩.=58 (Misterioso) + 가운데 2/2 𝅗𝅥=80 (Bright) 8마디, 76마디, 약 1분 25초 (요청: 2분 이내, 주고받기).
+
+- **저작권이 살아 있는 곡** — 다른 대중가요·영화음악 곡들과 같이 공개 게시 (2026-12-17).
+- 폴더 이름은 곡명을 다른 영역처럼 띄어쓰기·아포스트로피 없이 `HedwigsTheme` (URL·셸 경로 문제 방지, shampoo 폴더 이름 변경과 같은 이유).
+- 선율 원본: 사용자가 준 피아노 송북 악보 `source/*.pdf`(삼호뮤직, E단조 5쪽, 커밋 안 함). 원본 E단조 → **완전5도 내려 콘서트 A단조**:
+  플루트는 그 옥타브(`D#4`–`G5`), 클라리넷은 한 옥타브 아래(기보 `F3`–`A4`, 브레이크 아래)로 같은 선율을 번갈아 분다.
+- 페이지는 Golden 것을 복사해 제목만 바꿈. 제목이 길어 `.title-cover`는 YouRaiseMeUp 값(left 34.5%, width 31%), 렌즈 안 제목 두 줄.
+- 메뉴: 합주(총보) → 플루트 → 클라리넷. 파일 `assets/hedwig_<id>.pdf|mp3`, `assets/png/hedwig_<id>-<쪽>.png`.
+
+### 음악 구성 (악보 T = 원본 Misterioso 주제의 마디 번호)
+- **1 도입**(pp): 클라리넷 낮은 A 지속음 + 플루트 못갖춘마디 픽업.
+- **A(2–17) 주제 1회 전반**(T1–16, mp): 4마디씩 **플루트 → 클라리넷 → 플루트 → 클라리넷**, 반주는 점4분 긴 음(p).
+- **B(18–33) 주제 1회 후반**(T17–32, mf): 같은 순서로 교대, 반주는 4분+8분 화음음(mp). 악구 끝 8분음표 픽업은 다음 주자가 분다.
+- **C(34–41) Bright**(2/2, f): 원본 송북의 Bright 8마디 — 플루트는 윗성부, 클라리넷은 아랫성부를 함께 스타카토로.
+- **42 Tempo I**: 클라리넷 픽업.
+- **D(43–58) 주제 2회 전반**(T1–16, mf): 역할을 바꿔 **클라리넷 → 플루트 → 클라리넷 → 플루트**.
+- **E(59–76) 주제 2회 후반 클라이맥스**(T17–34, f): 59–62 클라리넷 ↔ 63–66 플루트 → **67–76 두 악기 옥타브 동시 주선율**, 74 rit., 76 늘임표.
+- 반주는 임시표 없음(`HARM` 화음표에서 자동 생성). 16분음표는 원곡 선율의 부점 리듬(점8분+16분)에만.
+
+### 악보·음원 원본 — `HedwigsTheme/source/`
+- `gen.py`(원본 주제 `THEME`·Bright `BRIGHT_TOP`/`BRIGHT_LOW`·화음표 `HARM`·교대 `LEAD1`/`LEAD2`) · `build.sh` · `publish.py` · `mpos2json.py` · `test_gen.py` — Golden과 같은 구조. 박자표가 바뀌므로 마디 길이는 `METER`/`bar_len()`.
+- 다시 만들기: `python3 -m unittest discover -s HedwigsTheme/source && bash HedwigsTheme/source/build.sh && python3 HedwigsTheme/source/publish.py`
 
 ---
 
